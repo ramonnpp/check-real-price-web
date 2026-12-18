@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #034694;
+  --color-accent: #ff8000;
+}
+
+/* Dark mode: class strategy via `dark` class on <html>.
+   Tailwind v4 defaults to prefers-color-scheme; the custom-variant above
+   overrides `dark:` to respond to the class instead. */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
